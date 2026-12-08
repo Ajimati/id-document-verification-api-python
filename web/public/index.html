@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veristack document demo</title>
+<link rel="stylesheet" href="common.css" />
+<style>
+  main > section.active { grid-template-columns: minmax(280px, 340px) 1fr; }
+  .docsamples { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .docsamples button { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .docsamples button:hover { border-color: var(--accent); }
+  .head { display: flex; gap: 16px; align-items: flex-start; }
+  .head img.portrait { width: 96px; border-radius: 8px; border: 1px solid var(--line); }
+  .crops { display: flex; flex-wrap: wrap; gap: 10px; }
+  .crops figure { margin: 0; font-size: 12px; color: var(--muted); }
+  .crops img { max-height: 90px; max-width: 220px; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .page-wrap { position: relative; display: inline-block; max-width: 100%; }
+  .page-wrap img { max-width: 100%; border-radius: 8px; display: block; }
+  .zone { position: absolute; border: 2px solid #2fbf6a; border-radius: 3px; }
+  .zone span { position: absolute; top: -18px; left: -2px; background: #2fbf6a; color: #fff; font-size: 10px; padding: 0 4px; white-space: nowrap; border-radius: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1000px) { .two { grid-template-columns: 1fr; } }
+  .st-pass { color: #1d7a45; } .st-fail { color: var(--bad); } .st-skip { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Veristack | Document</h1>
+  <span>ID recognition (OCR, MRZ, barcode) and document authenticity. The browser calls a local proxy that adds your API key.</span>
+</header>
+
+<nav id="tabs">
+  <button data-tab="read" class="active">Read document</button>
+  <button data-tab="liveness">Document liveness</button>
+  <button data-tab="verify">Full check</button>
+</nav>
+
+<main>
+  <section id="read" class="active"></section>
+  <section id="liveness"></section>
+  <section id="verify"></section>
+</main>
+
+<template id="form-tpl">
+  <form class="card">
+    <h2></h2>
+    <p class="hint"></p>
+    <label>Front <small>front of an ID, or a passport photo page</small></label>
+    <input type="file" name="front" accept="image/*" required />
+    <label>Back <small>optional</small></label>
+    <input type="file" name="back" accept="image/*" />
+    <label>Sample documents</label>
+    <div class="docsamples"></div>
+    <button class="btn"></button>
+  </form>
+  <div class="card out"><p class="hint">Upload a document photo, or pick a sample.</p></div>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
